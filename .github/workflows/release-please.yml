@@ -53,7 +53,10 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ${{ needs.release-please.outputs.version }}
+          provenance: false
+          tags: |
+            docker.io/gizmodata/gizmosql-operator:${{ needs.release-please.outputs.version }}
+            docker.io/gizmodata/gizmosql-operator:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
